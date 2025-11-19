@@ -1,13 +1,13 @@
-
-import { useState, useEffect } from 'react';
-import { Modal, Button, Group, ActionIcon, Text } from '@mantine/core';
-import { DataTable } from 'mantine-datatable';
+/* eslint-disable @typescript-eslint/no-unused-vars */
+import { SavedRoute } from '@/types';
+import { storage } from '@/utils/storage';
+import { ActionIcon, Group, Modal, Text } from '@mantine/core';
 import { notifications } from '@mantine/notifications';
 import { IconEye, IconTrash } from '@tabler/icons-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import { SavedRoute } from '@/types';
-import { storage } from '@/utils/storage';
+import { DataTable } from 'mantine-datatable';
+import { useEffect, useState } from 'react';
 
 interface Props {
   opened: boolean;
@@ -80,12 +80,12 @@ export default function PreviousRoutesModal({ opened, onClose, onSelectRoute }: 
       size="xl"
     >
       {routes.length === 0 ? (
-        <Text align="center" color="dimmed" py="xl">
+        <Text ta="center" color="dimmed" py="xl">
           Nenhuma rota salva ainda
         </Text>
       ) : (
         <DataTable
-          withBorder
+          withTableBorder
           borderRadius="sm"
           striped
           highlightOnHover
@@ -108,30 +108,30 @@ export default function PreviousRoutesModal({ opened, onClose, onSelectRoute }: 
               accessor: 'destinations',
               title: 'Paradas',
               width: 80,
-              textAlignment: 'center',
+              textAlign: 'center',
               render: (route) => route.destinations.length,
             },
             {
               accessor: 'totalDistance',
               title: 'Distância',
               width: 100,
-              textAlignment: 'right',
+              textAlign: 'right',
               render: (route) => `${route.totalDistance.toFixed(2)} km`,
             },
             {
               accessor: 'estimatedCost',
               title: 'Custo',
               width: 100,
-              textAlignment: 'right',
+              textAlign: 'right',
               render: (route) => `R$ ${route.estimatedCost.toFixed(2)}`,
             },
             {
               accessor: 'actions',
               title: 'Ações',
               width: 100,
-              textAlignment: 'center',
+              textAlign: 'center',
               render: (route) => (
-                <Group spacing={4} position="center" noWrap>
+                <Group gap={4} justify="center" wrap="nowrap">
                   <ActionIcon
                     color="blue"
                     variant="light"

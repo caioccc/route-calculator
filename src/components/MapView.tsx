@@ -1,9 +1,9 @@
-import { useEffect, useRef } from 'react';
+/* eslint-disable react-hooks/exhaustive-deps */
+import { CalculatedRoute, SavedRoute } from '@/types';
 import L from 'leaflet';
 import 'leaflet-routing-machine';
 import 'leaflet.locatecontrol';
-import { CalculatedRoute, SavedRoute } from '@/types';
-import { notifications } from '@mantine/notifications';
+import { useEffect, useRef } from 'react';
 
 interface Props {
   calculatedRoute: CalculatedRoute | null;

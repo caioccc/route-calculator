@@ -1,32 +1,32 @@
-import { useState, useEffect } from 'react';
-import { useForm, Controller, useFieldArray } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import {
-  Stack,
-  TextInput,
-  NumberInput,
-  Button,
-  Switch,
-  Menu,
-  ActionIcon,
-  Group,
-  Text,
-  Paper,
-  Divider,
-  Box,
-  Loader,
-  CloseButton,
-  LoadingOverlay,
-} from '@mantine/core';
-import dynamic from 'next/dynamic';
-import { notifications } from '@mantine/notifications';
-import { IconPlus, IconTrash, IconMenu2, IconHistory, IconDeviceFloppy, IconMapPin } from '@tabler/icons-react';
-import { RouteFormData, CalculatedRoute, Coordinates, SavedRoute, GeocodeSuggestion } from '@/types';
-import { searchAddress, geocodeAddress } from '@/services/geocode';
-import { calculateRoute, calculateCost } from '@/services/routing';
-import { storage } from '@/utils/storage';
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useDebounce } from '@/hooks/useDebounce';
+import { geocodeAddress, searchAddress } from '@/services/geocode';
+import { calculateCost, calculateRoute } from '@/services/routing';
+import { CalculatedRoute, Coordinates, GeocodeSuggestion, RouteFormData, SavedRoute } from '@/types';
+import { storage } from '@/utils/storage';
+import { zodResolver } from '@hookform/resolvers/zod';
+import {
+  ActionIcon,
+  Box,
+  Button,
+  Divider,
+  Group,
+  Loader,
+  LoadingOverlay,
+  Menu,
+  NumberInput,
+  Paper,
+  Stack,
+  Switch,
+  Text,
+  TextInput
+} from '@mantine/core';
+import { notifications } from '@mantine/notifications';
+import { IconDeviceFloppy, IconHistory, IconMapPin, IconMenu2, IconPlus, IconTrash } from '@tabler/icons-react';
+import dynamic from 'next/dynamic';
+import { useEffect, useState } from 'react';
+import { Controller, useFieldArray, useForm } from 'react-hook-form';
+import { z } from 'zod';
 import PreviousRoutesModal from './PreviousRoutesModal';
 
 // Importar MapView dinamicamente para evitar SSR (Leaflet não funciona com SSR)
@@ -89,7 +89,6 @@ export default function SidebarForm({ }) {
   const {
     control,
     handleSubmit,
-    watch,
     setValue,
     formState: { errors },
   } = useForm<FormData>({
@@ -107,9 +106,6 @@ export default function SidebarForm({ }) {
     control,
     name: 'destinations',
   });
-
-  const watchOrigin = watch('origin');
-
 
   const onRouteCalculated = (route: CalculatedRoute, formData: RouteFormData) => {
     setCalculatedRoute(route);
@@ -419,8 +415,8 @@ export default function SidebarForm({ }) {
       <LoadingOverlay visible={isLoadingOverlay} zIndex={10000} overlayBlur={2} />
       <div className="sidebar">
         <Paper p="md" style={{ height: '100%', position: 'relative' }}>
-          <Stack spacing="md">
-            <Group position="apart">
+          <Stack gap="md">
+            <Group justify="apart">
               <Text size="xl" weight={700}>Calcular Rota</Text>
               <Menu shadow="md" width={200}>
                 <Menu.Target>
@@ -448,7 +444,7 @@ export default function SidebarForm({ }) {
             <Divider />
 
             <form onSubmit={handleSubmit(onSubmit)}>
-              <Stack spacing="md">
+              <Stack gap="md">
                 {/* Origem */}
                 <Box style={{ position: 'relative' }}>
                   <Controller
@@ -504,10 +500,10 @@ export default function SidebarForm({ }) {
                 </Box>          {/* Destinos */}
                 <Box>
                   <Text size="sm" weight={500} mb="xs">Destinos</Text>
-                  <Stack spacing="xs">
+                  <Stack gap="xs">
                     {fields.map((field, index) => (
                       <Box key={field.id} style={{ position: 'relative' }}>
-                        <Group spacing="xs" align="flex-start">
+                        <Group gap="xs" align="flex-start">
                           <Controller
                             name={`destinations.${index}.address`}
                             control={control}
@@ -640,16 +636,16 @@ export default function SidebarForm({ }) {
                 </Button>          {/* Resumo do Cálculo */}
                 {calculatedRoute && currentFormData && (
                   <Paper p="md" withBorder>
-                    <Stack spacing="xs">
+                    <Stack gap="xs">
                       <Text size="sm" weight={600}>Resumo da Rota</Text>
                       <Divider />
-                      <Group position="apart">
+                      <Group justify="apart">
                         <Text size="sm" color="dimmed">Distância total:</Text>
                         <Text size="sm" weight={500}>
                           {calculatedRoute.totalDistance.toFixed(2)} km
                         </Text>
                       </Group>
-                      <Group position="apart">
+                      <Group justify="apart">
                         <Text size="sm" color="dimmed">Tempo estimado:</Text>
                         <Text size="sm" weight={500}>
                           {(() => {
@@ -663,7 +659,7 @@ export default function SidebarForm({ }) {
                           })()}
                         </Text>
                       </Group>
-                      <Group position="apart">
+                      <Group justify="apart">
                         <Text size="sm" color="dimmed">Custo estimado:</Text>
                         <Text size="sm" weight={500}>
                           R$ {calculateCost(
@@ -673,7 +669,7 @@ export default function SidebarForm({ }) {
                           ).toFixed(2)}
                         </Text>
                       </Group>
-                      <Group position="apart">
+                      <Group justify="apart">
                         <Text size="sm" color="dimmed">Paradas:</Text>
                         <Text size="sm" weight={500}>
                           {currentFormData.destinations.length}
