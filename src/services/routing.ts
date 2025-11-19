@@ -1,3 +1,19 @@
+// Função auxiliar para obter display_name de uma coordenada
+async function getAddressFromCoords({ lat, lng }: Coordinates): Promise<string> {
+  try {
+    const response = await axios.get('https://nominatim.openstreetmap.org/reverse', {
+      params: {
+        format: 'json',
+        lat,
+        lon: lng,
+        addressdetails: 1,
+      },
+    });
+    return response.data.display_name || `${lat},${lng}`;
+  } catch {
+    return `${lat},${lng}`;
+  }
+}
 import axios from 'axios';
 import { Coordinates, CalculatedRoute } from '@/types';
 
@@ -41,11 +57,15 @@ export async function calculateRoute(
 
     const route = response.data.routes[0];
 
+    // Geocodificar todos os pontos para obter display_name
+    const addresses = await Promise.all(points.map(getAddressFromCoords));
+
     return {
       coordinates: points,
       totalDistance: route.distance / 1000, // converter metros para km
       estimatedTime: route.duration / 60, // converter segundos para minutos
       geometry: route.geometry,
+      addresses,
     };
   } catch (error) {
     console.error('Erro ao calcular rota:', error);

@@ -177,3 +177,60 @@ route-calculator/
 ├── types/           # Definições TypeScript
 ├── utils/           # Utilitários
 └── public/          # Arquivos estáticos
+````
+
+## 🎯 Como Usar
+
+Digite o endereço de origem - Use o campo com autocomplete
+Adicione destinos - Clique em "Adicionar parada" para múltiplos pontos
+Configure consumo e preço - Informe km/l e preço do combustível
+Calcule a rota - Clique no botão "Calcular Rota"
+Visualize no mapa - A rota será desenhada automaticamente
+Salve para referência - Use o menu para salvar rotas calculadas
+Consulte histórico - Acesse "Rotas anteriores" para rever rotas salvas
+
+## 🐛 Troubleshooting
+Mapa não aparece
+
+Verifique se os estilos do Leaflet foram carregados
+Confira o console do navegador por erros
+Certifique-se que o elemento #map tem altura definida
+
+Erros de geocoding
+
+Respeite o limite de requisições do Nominatim
+Adicione delays entre requisições se necessário
+Verifique sua conexão com internet
+
+Build falha
+
+Limpe a pasta .next: rm -rf .next
+Limpe node_modules e reinstale: rm -rf node_modules && npm install
+Verifique versões do Node.js (requer 18+)
+
+## 📝 Licença
+Este projeto é de código aberto para fins educacionais.
+🤝 Contribuindo
+Contribuições são bem-vindas! Sinta-se à vontade para abrir issues ou pull requests.
+
+## 6. Notas do Desenvolvedor
+
+### Decisões Técnicas Importantes
+
+#### 1. **Uso de OSRM Público**
+- Optei por usar a API pública do OSRM (`router.project-osrm.org`) para simplificar o setup inicial
+- **Motivo**: Zero configuração necessária, perfeito para desenvolvimento e protótipos
+- **Limitação**: Para produção, é essencial hospedar própria instância ou usar serviço pago
+- **Alternativas**: GraphHopper, MapBox Directions, Google Maps Directions API
+
+#### 2. **Cache de Geocoding**
+- Implementei cache em memória (Map) para reduzir chamadas à API do Nominatim
+- **Motivo**: Nominatim tem limite estrito de 1 req/segundo, cache evita bloqueios
+- **Melhoria futura**: Persistir cache no localStorage com TTL (Time To Live)
+
+#### 3. **Debounce nas Sugestões**
+- Hook `useDebounce` com 300ms de delay para autocomplete
+- **Motivo**: Evita sobrecarga de requisições durante digitação rápida
+- **UX**: Balanço entre responsividade e eficiência
+
+#### 4. **localStorage para Persistência**

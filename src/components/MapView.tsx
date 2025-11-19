@@ -3,16 +3,18 @@ import L from 'leaflet';
 import 'leaflet-routing-machine';
 import 'leaflet.locatecontrol';
 import { CalculatedRoute, SavedRoute } from '@/types';
+import { notifications } from '@mantine/notifications';
 
 interface Props {
   calculatedRoute: CalculatedRoute | null;
   selectedRoute: SavedRoute | null;
+  onMarkerMoved: (index: number, lat: number, lng: number) => void;
 }
 
 // Coordenadas de Campina Grande - PB
 const CAMPINA_GRANDE_COORDS: [number, number] = [-7.2306, -35.8813];
 
-export default function MapView({ calculatedRoute, selectedRoute }: Props) {
+export default function MapView({ calculatedRoute, selectedRoute, onMarkerMoved }: Props) {
   const mapRef = useRef<L.Map | null>(null);
   const markersRef = useRef<L.Marker[]>([]);
   const polylineRef = useRef<L.Polyline | null>(null);
@@ -98,14 +100,43 @@ export default function MapView({ calculatedRoute, selectedRoute }: Props) {
       shadowSize: [41, 41],
     });
 
-    // Adicionar marcadores
+    // Adicionar marcadores arrastáveis
     calculatedRoute.coordinates.forEach((coord, index) => {
       const isOrigin = index === 0;
+      // Endereço inicial do marker
+      let enderecoPopup = '';
+      if (calculatedRoute.addresses && calculatedRoute.addresses[index]) {
+        enderecoPopup = calculatedRoute.addresses[index];
+      } else {
+        enderecoPopup = isOrigin ? 'Origem' : `Destino ${index}`;
+      }
       const marker = L.marker([coord.lat, coord.lng], {
         icon: isOrigin ? originIcon : destinationIcon,
+        draggable: true,
       })
-        .bindPopup(isOrigin ? 'Origem' : `Destino ${index}`)
+        .bindPopup(enderecoPopup)
         .addTo(map);
+
+      // Listener para dragend
+      marker.on('dragend', async () => {
+        const { lat, lng } = marker.getLatLng();
+        // Reverse geocoding Nominatim
+        try {
+          // const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lng}&addressdetails=1`);
+          // const data = await response.json();
+          // // Monta endereço resumido
+          // const addr = data.address || {};
+          // const rua = addr.road || '';
+          // const bairro = addr.suburb || '';
+          // const cidade = addr.city || addr.town || addr.village || '';
+          // const enderecoFormatado = [rua, bairro, cidade].filter(Boolean).join(', ') || data.display_name;
+          // Chama callback para atualizar endereço e recalcular rota
+          onMarkerMoved(index, lat, lng);
+          // marker.bindPopup(enderecoFormatado).openPopup();
+        } catch {
+          marker.bindPopup('Endereço não encontrado').openPopup();
+        }
+      });
 
       markersRef.current.push(marker);
     });

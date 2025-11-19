@@ -50,4 +50,5 @@ export interface CalculatedRoute {
   totalDistance: number;
   estimatedTime: number;
   geometry: any;
+  addresses?: string[]; // Endereços dos pontos (origem e destinos)
 }
