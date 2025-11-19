@@ -1,36 +1,179 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# Sistema de Cálculo de Rotas
 
-First, run the development server:
+Sistema web para cálculo de rotas, custos de combustível e gerenciamento de trajetos. Desenvolvido com Next.js, TypeScript, Mantine UI e Leaflet.
 
+## 🚀 Funcionalidades
+
+- ✅ Cálculo de rotas com múltiplas paradas
+- ✅ Estimativa de consumo e custo de combustível
+- ✅ Opção de calcular trajeto de ida e volta
+- ✅ Autocomplete de endereços (OpenStreetMap/Nominatim)
+- ✅ Visualização interativa no mapa (Leaflet + OSRM)
+- ✅ Salvamento de rotas no navegador (localStorage)
+- ✅ Histórico de rotas anteriores
+- ✅ Interface responsiva e moderna
+
+## 📋 Requisitos
+
+- Node.js 18+
+- npm ou yarn
+
+## 🔧 Instalação
+
+1. Clone ou crie a pasta do projeto:
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+mkdir route-calculator
+cd route-calculator
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+2. Copie todos os arquivos do projeto para a pasta criada, mantendo a estrutura de diretórios.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+3. Instale as dependências:
+```bash
+npm install
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🏃 Executando Localmente
 
-## Learn More
+### Modo de desenvolvimento:
+```bash
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+Acesse `http://localhost:3000` no navegador.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Build de produção:
+```bash
+npm run build
+npm start
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 📦 Deploy no Netlify
 
-## Deploy on Vercel
+### Opção 1: Usando o Plugin Oficial do Netlify (Recomendado)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+1. Crie uma conta no [Netlify](https://www.netlify.com/)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. Instale o Netlify CLI (opcional, para deploy via terminal):
+```bash
+npm install -g netlify-cli
+```
+
+3. Faça o build do projeto:
+```bash
+npm run build
+```
+
+4. **Deploy via Interface Web:**
+   - Conecte seu repositório Git ao Netlify
+   - Configure o build:
+     - Build command: `npm run build`
+     - Publish directory: `.next`
+   - O Netlify detectará automaticamente Next.js e usará o plugin `@netlify/plugin-nextjs`
+
+5. **Deploy via CLI:**
+```bash
+netlify deploy --prod
+```
+
+### Opção 2: Export Estático (Limitado)
+
+⚠️ **Limitações:** Esta opção não suporta:
+- API Routes
+- Server-Side Rendering (SSR)
+- Incremental Static Regeneration (ISR)
+
+Para usar export estático:
+
+1. Descomente as linhas no `next.config.js`:
+```javascript
+output: 'export',
+images: {
+  unoptimized: true,
+},
+```
+
+2. Execute:
+```bash
+npm run build
+```
+
+3. Faça upload da pasta `out/` para o Netlify
+
+### Opção 3: Deploy no Vercel (Recomendado como alternativa)
+
+O Next.js funciona perfeitamente no Vercel com zero configuração:
+
+1. Crie uma conta no [Vercel](https://vercel.com/)
+2. Conecte seu repositório
+3. Deploy automático!
+
+## ⚠️ Limitações e Observações Importantes
+
+### APIs Públicas
+
+Este projeto usa APIs públicas gratuitas que possuem limitações:
+
+1. **Nominatim (OpenStreetMap):**
+   - Limite: ~1 requisição por segundo
+   - Para uso intenso, considere:
+     - Hospedar sua própria instância do Nominatim
+     - Usar serviços pagos (MapBox, Google Maps Geocoding API)
+
+2. **OSRM (Open Source Routing Machine):**
+   - API pública pode ter limite de requisições
+   - Para produção, considere:
+     - Hospedar sua própria instância do OSRM
+     - Usar alternativas (GraphHopper, MapBox Directions)
+
+### CORS
+
+Algumas requisições podem ser bloqueadas por CORS dependendo do ambiente. Se encontrar problemas:
+
+- Use um proxy reverso
+- Configure headers CORS no servidor
+- Use APIs que suportam CORS
+
+### localStorage
+
+- Dados salvos apenas no navegador do usuário
+- Limpeza do cache do navegador remove as rotas salvas
+- Não há sincronização entre dispositivos
+- Para armazenamento persistente em produção, considere:
+  - Backend com banco de dados
+  - Firebase/Supabase
+  - API própria
+
+### Performance
+
+- Cache de geocoding em memória ajuda a reduzir requisições
+- Debounce (300ms) evita sobrecarga nas sugestões de endereço
+- Considere implementar cache em localStorage para geocoding também
+
+## 🛠️ Tecnologias Utilizadas
+
+- **Next.js 14** - Framework React
+- **TypeScript** - Tipagem estática
+- **Mantine UI** - Componentes de interface
+- **mantine-datatable** - Tabela de dados
+- **Leaflet** - Mapas interativos
+- **leaflet-routing-machine** - Cálculo de rotas
+- **leaflet-control-geocoder** - Geocoding
+- **leaflet.locatecontrol** - Geolocalização
+- **react-hook-form** - Gerenciamento de formulários
+- **zod** - Validação de dados
+- **axios** - Requisições HTTP
+- **date-fns** - Formatação de datas
+
+## 📁 Estrutura do Projeto
+````
+route-calculator/
+├── components/       # Componentes React
+├── hooks/           # Hooks customizados
+├── pages/           # Páginas Next.js
+├── services/        # Serviços de API
+├── styles/          # Estilos globais
+├── types/           # Definições TypeScript
+├── utils/           # Utilitários
+└── public/          # Arquivos estáticos
